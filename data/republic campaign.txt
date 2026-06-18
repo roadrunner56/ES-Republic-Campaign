@@ -1,0 +1,247 @@
+mission "Republic News Bulletin"
+	minor
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		not "chosen sides"
+		"reputation: Republic" > 0
+		has "event: war begins"
+	on offer
+		conversation
+			`	The spaceport's news  you are confronted with bold headlines - "In Response to Personnel Shortage, Parliament Approves Re-Establishing the Volunteer Corps." Reading further, it is a proposal directly from the Navy to implement a sort of reserve forces using merchant captains. Captains would get to retain their ships and crews yet be authorized to perform tasks for the Navy. Assuming they pass background vetting and training, of course.`
+			`	You were surprised to find yourself reading the entire article to see if it said anything about contracts or pay terms. To get that info, however, you might have to talk to a recruiter in the Sol system.`
+				decline
+
+
+
+mission "Recruiter at Republic Spaceport"
+	minor
+	source
+		government "Republic"
+		not attributes "station"
+	destination Luna
+	to offer
+		not "chosen sides"
+		"reputation: Republic" > 0
+		has "event: war begins"
+		"assisted republic" >= 4
+	on offer
+		conversation
+			`	As you walk along a terminal corridor, with its many vendors, a Republic Navy recruiter snags a look at you before you can avoid eye contact.`
+			`	"Howdy space cowboy, how about you saddle up for a real ride and go on the adventure of a lifetime?" He doesn't appear ready to stop talking.`
+		choice
+		`	(Listen to him.)`
+			goto listen
+		`	(Cut him off.)`
+			goto cut
+		`	(Ignore him and walk away.)`
+			decline
+		label cut
+			`	"I'm sorry, I'm gonna have to cut you off," you say. "I spent years getting my pilot's license and I'm not starting all over from the bottom by enlisting in the Navy."`
+			`	"Okay, okay, I get it. But you know, they restarted the old Volunteer Corps reserves! You can keep your ship, keep your command, and still take jobs on the side!"`
+				goto end
+		label listen
+			`	"Look, I can tell you're not green. You heard of the Volunteer Corps? Through them, you can join the Navy while keeping your ship and your command. You're even still able to take jobs on the side!"`
+		label end
+			`	You start to say something, but it's their turn to cut you off. They stuff a pamphlet in your hand and say "Think about it," before heading off to their next target. "Apply on Luna," it says, with a grinning pilot in Navy fatigues on the cover.`
+				accept
+
+
+
+mission "Transport Navy Captain and crew to <destination>"
+	name "Transport Navy Captain to <destination>"
+	description "Transport <bunks>"
+	passengers 5
+	cargo "equipment" 5
+	source
+		system "Sol"
+	destination Maelstrom
+	to offer
+		not "chosen sides"
+		"reputation: Republic" > 0
+		has "event: war begins"
+	on offer
+		conversation
+			`Entering the spaceport, you see a few navy officers conversing with each other. Or - more accurately - their leader sees you. A broad-smiling, dark-skinned, and impeccably groomed Navy Captain parts from her group to speak to you directly.`
+			`	"Pardon me, young captain," she sings, stretching out the word ‘captain' and bowing slightly, letting you see the phoenix and globe that signifies her rank. Her dress uniform is well decorated. "My associates and I are in a bit of a bind. Our scheduled transport has been delayed rather significantly. I don't suppose you'd have spare room for, oh, say, 5 passengers and 5 tons of equipment to <destination>? We'll pay double the normal rate."`
+		choice
+			`	"Yes, actually, I might have some spare room. Are you in any rush?"`
+				goto yes
+			`	"Sorry, I can't right now."`
+				goto defer
+			`	"Sorry, I really don't think I want to do any jobs for the Republic right now."`
+		`	"Sorry to hear that, but I understand. Be safe out there."`
+			decline
+		label defer
+			`	"Well, if I can't get a ride, we might still be stuck here by the time you swing back through. I'll let you know if we still need a ride."`
+				defer
+		label yes
+			`	"Wonderful! No, not especially. While I would like to arrive with a certain timeliness, I do understand you have your own priorities to plan."`
+			`	You show her to her bunk as a formality, but she certainly seems to need none of the checklist other passengers get. She and her party navigate your ship like they've been on it a hundred times before.`
+			choice
+				`	"Appreciate the easy run-through. Do you mind if I ask you a couple questions, ma'am?"
+					goto questions
+				`	"Thanks for the job. I'll check in with you when we land."`
+					decline
+		label questions
+			`	"Not at all! What can I help you with?`"
+		label choice
+		choice
+			`	"What happened to your original ride?"`
+				goto ride
+			`	"You don't think this job is going to run into any issues, do you?"`
+				goto issues
+			`	"What do you think of the current geopolitical instability?"`
+				goto politics
+			`	"Thanks. That's all for now."`
+				accept
+		label politics
+		`	She lets out a single, pointed laugh. "Straight to the dinner talk are we? I won't lie. It's not pretty. We're in the stubborn phase, politically. Lots of finger pointing, no listening. The Free Worlds deny the bombing, but even if some fringe group only vaguely connected to them did it, it still might be enough to justify some kind of force.`
+		`	There are old arguments and petty grievances. It's not even just about naval security from pirates or the pilot's licenses and bureaucracy. It's taxes, it's the courts being too slow, it's the unchanging district map and representation rules. And there's money. And pride involved...`
+		`	If you're asking me if there will be a war, I guess the magic 8-ball in my brain says ‘Outlook not good.'"`
+			goto choice
+		label ride
+			`	"Logistical casualty, I'm afraid. We were scheduled on a Frigate, but shields partially failed during atmospheric entry. The shields were an easy replacement and everyone was fine, but a computer bank got fried. A computer system for a frigate needs to come from the Tycho shipyards, certified to Navy standards. We actually ordered one ahead of time... and they sent the wrong type. Very boring, really. Lots of Navy ships moving about, but nothing connecting us to our destination."`
+				goto choice
+		label issues
+			`	"Rest assured, it should be an easy transport job. Maelstrom is a bit frontier, but we're not moving anything likely to draw attention."`
+		choice
+			`	(Change the topic.)
+				goto choice
+			`	"Then if I may ask, what are you doing out on Maelstrom, just five Navy folks on your own?"`
+		`	"Actually, I have been assigned to set up a new command center there. We're the lead team, and our equipment is mostly just office supplies. And coffee."`
+				goto choice
+
+	on complete
+		payment 50000
+		conversation
+		`	Having a Navy Captain as a passenger is the first time someone in the back seat knew more about your ship than you did. Milgrew seems knowledgeable about much more than you thought even a Navy officer would know about, from physics to politics to common sense priorities. She takes a keen interest in how you run your ship and crew, and you feel like you're being tested somehow.`
+		`	Her interaction with her staff is also less authoritarian than you expected. They operate as a closely knit team, comfortable with each other yet courteous without needing to stand at attention. They are free to ask questions of her and she never seems to command them to do anything at all, instead simply deciding how something should be done together.`
+		`	"You keep things ship shape, around here, I must say. Clean engine section. You keep your tools sorted. Diagnostics look good." Milgrew says to you, wandering into the flight cabin, but staying just outside the open door.`
+		choice
+			`	"Thanks, I try."
+				goto pleasure
+			`	"Did you run a diagnostics routine on my ship?"`
+		`	"Can you fault an old captain for wanting to know how safe her ride is?"`
+		`	"I suppose not, but maybe ask permission next time?"`
+		`	"Fair enough. My apologies," she says genuinely.
+		label pleasure
+		`	"It was a pleasure to meet you, Captain <last>. We have a lot of little transport jobs, here and there. Usually from Sol outbound. The rest of my command staff needs a ride out to Maelstrom, if you've got the time for a repeat trip. A little heavier on the passengers and cargo, however. Head back there, if you feel like it."`
+
+
+
+mission "Complete Navy training"
+	name "Complete Navy training"
+	description "Go to <destination> to complete your Navy training and join the Volunteer Corps."
+	source Luna
+	destination Alphard
+	to offer
+		not "chosen sides"
+    on offer
+		conversation
+			`The Luna spaceport, despite being one of the oldest in human space, is still large by most standards, and merchant pilots only ever see half of it. The other half belonging to the Navy is noticeably different.`
+			` The recruiter's office is in the main entrance retunda, flanked on each side by two large columns of iron as old as any here. On left are engraved the Navy's "core values", with Integrity in the middle at eye level - somehow slightly more emphasized than the others. On the right is a phoenix carved into the column with a welder, and the names of several dozen people. A plaque below lists them as "The brave defenders of Earth's Naval Auxiliary, who gaves their lives defending the Lunar defense post from incursion by the Alphas. March 2452."`
+            ` Above the door to the office is the Navy's crest, beside a flag of the Republic. Through the glass door, you make eye contact with someone who looks like they were waiting for you.`
+			choice
+				`	(Go through the doors.)`
+					goto go
+				`	(Don't go through just yet.)`
+					defer
+				`	(Go in and asked to be removed from all mailing lists. I'm not joining these people.)`
+					decline
+			label go
+			`	"We've been waiting for you," says the young-looking female officer at the desk in front. "Master Chief Nikolenko was assigned to handle your paperwork." She gestures to a door near the back. "He's available. You can go on through."`
+			`The door is partially open.`
+			choice
+				`	(Knock on the door politely, then wait.)`
+					goto polite
+				`	(Walk through the door and seat myself.)`
+					goto rude
+				`	(Knock on the door and announce your name loudly, then stand rigid and stare at the wall.)`
+			`	"You can come in, captain." He looks at you unimpressed. "You're not a recruit. If anything, you're about to be the commissioned officer, here. Relax, take a breath, have a seat."`
+				goto next
+			label polite
+			`	"Welcome <last>. I see you found the place. Come on in." He stands and offers you a handshake before gesturing to seat yourself.`
+			label rude
+			`	"If you were anyone else, I'd toss you out by the seat of your pants and make you come back in and do it again the right way." He glares at you, before it breaks slightly into a grin. "But I suppose if you weren't at least a little bit of a hot shot who gets straight to the point, you wouldn't be here."`
+			label next
+			`	"I got word from none other than Captain Jane Milgrew that you'd be stopping by, Captain <last>. I suppose you don't know the difference yet, but that's Navy Captain Milgrew. An earned title and rank. Not some piddly merchant captain with a life boat barely safe enough to beat feet through hyperspace. I take it you are not here to sell your ship and go through bootcamp."`
+			`"No, I am not."`
+			`"You're here for the Volunteer Corps?"`
+			`"Yes I am, Master Chief."`
+			`"You got any questions before we get into it?"`
+			label choice
+			choice
+				`	"What exactly is a 'Master Chief'?"`
+					goto chief
+				`	"Is a letter of recommendation from Captain Milgrew a big deal?"`
+					goto milgrew
+				`	"I think we can get started, and I'll ask questions as we go."`
+					goto vc
+			label chief
+			`	He looks at you with incredulousness, then leans over the desk and grins like you're fresh meat. "Master. Chief. Boatswain. Or Bosun, as the old navy says it. From the petty officers, to the chief petty officers, to the Bosuns and then the Master Bosuns; I am the senior-most of the non-commissioned officers, Besides the Master Chief Boatswain of the Navy, of course. Same grade as Sergeant Major, if you've heard of Marines ranks. I am any officer's best friend, advisor, and source of experience to draw from. I hold the line and keep a crew together. The Captain says 'jump,' and I make sure every last soul leaps from the deck like it's the last time they'll ever get to use their legs. I have served for nearly 30 years and am still kicking ass."`
+				goto choice
+			label milgrew
+			`	"I suppose it's not a surprise, big galaxy and all, but Milgrew was chosen to lead the first fleet of the Volunteer Corps. She proved herself in the Crimson Incursion of 2999 and just finished her tour commanding the RNS Democritus, a capital carrier ship. Her integrity is spoken highly of in any circle I've heard her brought up in, and don't let that old, sweet grandma smile fool you- she's a quick thinker and a dangerous pilot. If she said you're good, you're good for something."`
+			label vc
+			`	"Fair enough. Let me explain what this is, a little bit. The Volunteer Corps isn't exactly the Navy proper. It's part deputy marshall, part merchant marine, and part naval reserve. You'll fly Navy colors, sure enough, but it's not straightforward as that. You'll get paid a salary, starting around 1,500 credits a day for you. That's a lot, but it's peanuts compared to what we're expecting you to do. We're not paying repairs, equipment, or paying for your crew. All of that comes out of your salary. You'll have to make do, using that merchant wile. Trade, take side jobs, explore. And everywhere you go, you will represent the Navy and the Republic in all affairs, including enforcing Republic law and protecting civilian ships."`
+			label choice2
+			choice
+				`	"I don't get it, am I in the Navy or not?"`
+					goto geddit
+				`	"So I just get paid extra money and do what I do anyways?`
+					goto smartass
+				`	"Will I go to war?"`
+					goto war
+				`	"What is the Navy getting out of this program, exactly? Arent you already massive and better armed than us?"`
+					goto benefit
+				`	"When do I get a carrier?"`
+					goto carrier
+				`	"Okay, so if I sign up today, what would I have to do from here?"`
+					goto end
+			label geddit
+				`	"I suppose in every way that matters, yes. It's easier, legally, to make a separate category of officer than write every exception that applies to you. Like the Humanitarian Corps. You'll hold a Navy rank, you'll wear a modified uniform and fly Navy colors, and you can even be court martialed."`
+					goto choice2
+			label smartass
+				`	"No. You'll get jobs and unique contracts. You'll be expected to do your part more than the average citizen. You'll be assigned to a fleet and receive orders, as applicable. You are privileged to not have the same... strict orders as others, but if you sit on your butt and do nothing but collect a reservist's salary, you can be fired. Besides, good sailors get promoted."`
+					goto choice2
+			label war
+				`	"Chances are low, I would say. But then again we aren't at war right now. Things could change. You'd probably stick to basic logistics and security duties," but he takes a moment to look at you more severely. "Unless you turn out to have the stomach for it, that is."`
+					goto choice2
+			label benefit
+				`	"The Navy is huge, sure. But space will always be bigger. And it sure helps the pocket book to have some pilots that can take side jobs. Navy officers and NCOs aren't allowed to - conflict of interest. You, on the other hand, can buy used parts, hire cheap crew, and take whatever job you want- so long as it doesn't conflict with your other obligations."`
+					goto choice2
+			label carrier
+				`	He squints at you, and for a moment it looks like he might take a swing at you. "Right now the Navy doesn't have enough carriers of its own, thanks to the Geminus bombing. Maybe you've heard of it? I know right now you're just a merchant pilot, but those are Navy sailor's lives buried under all that debris and radiation. And you'd best remember it."`
+					goto choice2
+			label end
+				`	"Taking this seriously, sailor? You'll report immediately for training at Naval Training Station Kopsson. That's our spaceport on Alphard, in the Follower system. There you will complete an Expedited Officer's Course, including two live fire training events. From there you will graduate commission, receive your naval licence, have your ships painted in the orange colors of the VC, and get orders to your duty station."`
+				`He takes a large stack of physical papers out of his desk, neatly stapled - the "analog back up." Then he hands you a tablet with the same information displayed. You go over what the actual "not a contract" says, and it takes long enough you need a bathroom break in the middle of it. Master Chief Nikolenko mentions he is jealous because this wasn't an opportunity when he was enlisting, or when he was considering an academy commission.
+				`"Thems the breaks, kid. Any last questions before we go through with this thing?"`
+			label choice3
+			choice
+				`	"What about my crew? Will they have to all be Navy?"`
+					goto crew
+				`	"Can I resign? I found that part of the paperwork unclear."`
+					goto resign
+				`	"Navy colors are red and gold, right? What's with the orange?"`
+					goto colors
+				`	"I'm sorry, but I don't think this is for me. I mean no disrespect, but I'm not sure if I'm a good fit."`
+					goto sorry
+				`	(Reach for the tablet and sign the dotted line.)`
+					goto sign
+			label crew
+				`	"Short answer, no. You'll have to submit the name of every new hire to Navy Intel for a background check, but other than that, freedom is why people settle for 100 creds a day. They can, if they individually choose to, enlist in the naval reserve. Each day on your ship may credit toward active duty time."`
+					goto choice3
+			label resign
+				`	"Technically, yes, at any time. Unless war is declared." The unspoken truth that war may declared very soon hangs heavy.`
+					goto choice3
+			label colors
+				`	"'Search and Rescue Orange.' Only so many high vis colors out there. After the Alpha wars, green was out. Our historical roots go deep through this period, and volunteer pilots would paint their hulls orange to go look for stranded ships with damaged sensors. It's a big psychological thing, and it still means 'here to help' to citizens today."`
+			label sorry
+				`	"I respect a pilot that knows their limits. You can come back here, if you ever feel that situation change. But you better be sure."`
+					defer
+			label sign
+				`	"Decisive. Then it's done." He stands up and gives you a casual, but meaningful salute. You shake his hand as you leave. You're barely out the door when your personal device gets a message with the headline:
+				`"ATTN; //CONFIDENTIAL//  PERSONNEL ORDERS TO FOLLOWER SYSTEM FOR <first> <last>"`
+					accept
