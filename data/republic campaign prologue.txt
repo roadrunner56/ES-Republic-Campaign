@@ -8,7 +8,7 @@ mission "Republic News Bulletin"
 		has "event: war begins"
 	on offer
 		conversation
-			`	The spaceport's news  you are confronted with bold headlines - "In Response to Personnel Shortage, Parliament Approves Re-Establishing the Volunteer Corps." Reading further, it is a proposal directly from the Navy to implement a sort of reserve forces using merchant captains. Captains would get to retain their ships and crews yet be authorized to perform tasks for the Navy. Assuming they pass background vetting and training, of course.`
+			`	Entering the spaceport, you are confronted with bold headlines displayed across several news screens - "In Response to Personnel Shortage, Parliament Approves Re-Establishing the Volunteer Corps." Reading further, it is a proposal directly from the Navy to implement a sort of reserve forces using merchant captains. Captains would get to retain their ships and crews yet be authorized to perform tasks for the Navy. Assuming they pass background vetting and training, of course.`
 			`	You were surprised to find yourself reading the entire article to see if it said anything about contracts or pay terms. To get that info, however, you might have to talk to a recruiter in the Sol system.`
 				decline
 
@@ -43,7 +43,7 @@ mission "Recruiter at Republic Spaceport"
 		label listen
 			`	"Look, I can tell you're not green. You heard of the Volunteer Corps? Through them, you can join the Navy while keeping your ship and your command. You're even still able to take jobs on the side!"`
 		label end
-			`	You start to say something, but it's their turn to cut you off. They stuff a pamphlet in your hand and say "Think about it," before heading off to their next target. "Apply on Luna," it says, with a grinning pilot in Navy fatigues on the cover.`
+			`	You start to say something, but he interrupts before you can say anything. He stuffs a pamphlet in your hand and says "Think about it," before heading off to his next target. "Apply on Luna," it says, with a grinning pilot in Navy fatigues on the cover.`
 				accept
 
 
@@ -62,7 +62,7 @@ mission "Transport Navy Captain and crew to <destination>"
 		has "event: war begins"
 	on offer
 		conversation
-			`Entering the spaceport, you see a few navy officers conversing with each other. Or - more accurately - their leader sees you. A broad-smiling, dark-skinned, and impeccably groomed Navy Captain parts from her group to speak to you directly.`
+			`Entering the spaceport, you see a few Navy officers conversing with each other. Or - more accurately - their leader sees you. A broad-smiling, dark-skinned, and impeccably groomed Navy Captain parts from her group to speak to you directly.`
 			`	"Pardon me, young captain," she sings, stretching out the word ‘captain' and bowing slightly, letting you see the phoenix and globe that signifies her rank. Her dress uniform is well decorated. "My associates and I are in a bit of a bind. Our scheduled transport has been delayed rather significantly. I don't suppose you'd have spare room for, oh, say, 5 passengers and 5 tons of equipment to <destination>? We'll pay double the normal rate."`
 		choice
 			`	"Yes, actually, I might have some spare room. Are you in any rush?"`
