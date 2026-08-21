@@ -13,42 +13,90 @@ mission "Republic News Bulletin"
 				decline
 
 
-
-mission "Recruiter at Republic Spaceport"
+mission "Shah 1"
+	name "Transport shady individual"
+	source attributes "dirt belt"
+	destination
+		planet Bourne
 	minor
-	source
-		government "Republic"
-		not attributes "station"
-	destination Luna
 	to offer
 		not "chosen sides"
 		"reputation: Republic" > 0
 		has "event: war begins"
-		"assisted republic" >= 4
 	on offer
 		conversation
-			`	As you walk along a terminal corridor, with its many vendors, a Republic Navy recruiter snags a look at you before you can avoid eye contact.`
-			`	"Howdy space cowboy, how about you saddle up for a real ride and go on the adventure of a lifetime?" He doesn't appear ready to stop talking.`
-		choice
-		`	(Listen to him.)`
-			goto listen
-		`	(Cut him off.)`
-			goto cut
-		`	(Ignore him and walk away.)`
-			decline
-		label cut
-			`	"I'm sorry, I'm gonna have to cut you off," you say. "I spent years getting my pilot's license and I'm not starting all over from the bottom by enlisting in the Navy."`
-			`	"Okay, okay, I get it. But you know, they restarted the old Volunteer Corps reserves! You can keep your ship, keep your command, and still take jobs on the side!"`
-				goto end
-		label listen
-			`	"Look, I can tell you're not green. You heard of the Volunteer Corps? Through them, you can join the Navy while keeping your ship and your command. You're even still able to take jobs on the side!"`
-		label end
-			`	You start to say something, but he interrupts before you can say anything. He stuffs a pamphlet in your hand and says "Think about it," before heading off to his next target. "Apply on Luna," it says, with a grinning pilot in Navy fatigues on the cover.`
+			`Following a lead that the slummier edge of the city beyond the spaceport has the best noodles, you’re passing an alleyway when you hear strained voices - desperate but trying not to attract attention. Glancing in, you see a man, likely another ship captain, pressed against the brick wall by a figure dressed in dark clothes with a hood pulled over their head. You can’t see if the cloaked figure has a gun or not. It definitely looks like a mugging from where you’re standing, but they seem to be arguing about "backing out of the deal."`
+            choice
+                `   (Keep walking. It’s noodle time.)`
+                    decline
+                `   (Unholster your side arm and make a citizen’s arrest.)`
+                    goto arrest
+                `   (Try to sneak up and pick the hooded figure's wallet.)`
+                    goto wallet
+            label arrest
+            `   You take a classic shooter’s stance, but don’t quite raise your weapon. "Stop. Back away. Hands up," you command.`
+            `   The figure turns towards you and you can see their face. It’s a pale, thin-faced woman who only looks at you incredulous, then begins to smile, unbothered by the gun.`
+            `   "Well now, there’s a brave young ship captain. Maybe I’ve found someone with some guts." She backs away from the other captain and does as you command. "You showed me yours, I’ll show you mine?"`
+            `   "No sudden movements, nice and easy," you say, drawing the side arm closer. She reaches into her coat very slowly and pulls out a badge.`
+            choice
+                `   (Holster the gun immediately and apologize.)`
+					goto sorry
+                `   (Ask to see it closely.)`
+            label sorry
+            `   "No, no. It’s okay. Things looked bad from your optics and you took action." She hands you her badge for closer inspection.`
+                goto continue
+            label closely
+            `   She eases forward, and hands it to you. Unfortunately, it appears legitimate. You holster your side arm before you get into big trouble. "I can appreciate you being careful. Careful and double checking again, actually."`
+            label continue
+            `   She’s a "RIB," an agent of the Republic Intelligence Bureau. The term is a simple pronunciation of the acronym, but in some circles its nearly spat like an insult. The shadowy agency has a reputation of surveillance, manipulation, and bending the rules when they see fit. Worse, she seems to be a member of the Counterintelligence and Security Service, or CSS - a sub branch of the RIB that gets its hands the dirtiest.`
+            label wallet
+            `   You move slowly along the wall. The merchant captain only notices you once you are nearly behind the hooded figure. You can hear the figure’s voice, possibly feminine, say "You’re just being a yellow-bellied roach. We told you what the job entailed and now it’s half done and you quit on us."`
+			choice
+				`	(Continue to attempt to steal her wallet.)`
+					goto dumb
+				`	"What kind of job?"`
+					goto job
+			label dumb
+			`	Gently lifting the fabric of her jacket, she doesn’t seem to notice you. She’s still grilling the captain, who is in stunned silence at this point watching you. You find her wallet in her side pocket and actually manage to liberate it from the flap, only to see her I.D. card - she’s an agent of the Republic Intelligence Bureau. You look up from it to find she has turned around and you make eye contact with her directly.`
+			`	Before you can do much about it, she plants a boot firmly in your gut and knocks you off your feet so fast you leave the wallet behind in the air for her to catch. "What kind of no-brain low-life... Actually, you seem desperate for a little cash and have no problem with what it requires." She gives you a hand getting back up. She gives you her badge for a better look.`
+			label job
+			`	"Son of a-" the woman turns around slowly, irritated by the unexpected disruption, and you can see her eyes beneath the shadow of her hood. "Well, well, sneaky little creature aren’t ya?" She eyes you up and down. The previously pinned merchant captain looks at you in confused relief.`
+			`	"I am when I want to be. What sort of work?" you ask.`
+			`	She remains guarded, but also curious about you. "Contract work. Work for the good of the Republic, however shady it might seem. I’m with the Republic Intelligence Bureau. This idiot did the hard part but left the job unfinished." She shows you her badge. The "RIBs" have a shadowy reputation, and an earned one. Not to mention a known and controversial habit of surveillance, manipulation, and bending the rules when they see fit. The word is sometimes used as a derogatory. Worse, she seems to be a member of the Counterintelligence and Security Service, or CSS - a sub branch of the RIB that gets its hands the dirtiest.`
+			`	She offers her hand. "Name’s Agent Price." She doesn’t seem like the kind to upset any further, so you take it. "Captain <last> of the <ship>." While still shaking your hand, she turns to the whimpering captain behind her. "I guess you can beat it." He does.
+			`	"So what’s the job?"`
+			label job
+			`	"Simple passenger transport, really. The fella’s already here. Just needs a ride to <destination>. No big deal. Tell you what, I give you his whole cut, including the part he already did, if you take him the rest of the way."`
+			choice
+				`	"No big deal, huh? Why’d he cut and run?"`
+					goto ask
+				`	"Alright, I'm in."`
+					goto accept
+			label ask
+			`	"Can't handle stress, I guess." She gives a wry smile. "You in or what?"`
+			choice
+				`	"Sounds like an easy job. No big deal."`
+					goto accept
+				`	"This sounds kinda fishy. Who is the guy? What’s he doing?`
+			`	She blinks once, exasperated. "You in or what?"`
+			choice
+				`	"Yeah I guess I’m in. I’ll keep an eye out for a single traveler at my ship."`
+					goto accept
+				`	"No. No, I don’t do the ‘no questions asked’ game."`
+			`	She walks away. "Cryin’ shame. I’ll find someone to do it. Job will get done. Coulda been you."`
+					decline
+
+			label accept
+			`	She walks away with only a nod. Later, well after dark, a man with a shaggy beard and ratty coat knocks on the hatch. He only says "Price sent me here," and you let him in. He settles in and you set a course to <destination>.`
 				accept
 
+	on complete
+		payment 20000
+		conversation
+			`The scruffy stranger exits your ship and blends into the bustle of the spaceport. It occurred to you that this is the capital of the new "Free Worlds," but you can only wonder if any of it's related. You see you were paid, but you also got a note from an anonymous source in your ship message log. "See? Easy job. We’ll be in touch."`
 
 
-mission "Transport Navy Captain and crew to <destination>"
+mission "Milgrew 1"
 	name "Transport Navy Captain to <destination>"
 	description "Transport <bunks>"
 	passengers 5
@@ -129,6 +177,194 @@ mission "Transport Navy Captain and crew to <destination>"
 		`	"It was a pleasure to meet you, Captain <last>. We have a lot of little transport jobs, here and there. Usually from Sol outbound. The rest of my command staff needs a ride out to Maelstrom, if you've got the time for a repeat trip. A little heavier on the passengers and cargo, however. Head back there, if you feel like it."`
 
 
+mission "Milgrew 2"
+	name "Transport Navy personnel to <destination>"
+	passengers 17
+	cargo "construction materials" 20
+	source
+		system "Sol"
+	destination Maelstrom
+	payment 65000
+	to offer
+		not "chosen sides"
+		"reputation: Republic" > 0
+		has "event: war begins"
+		has "Milgrew 1: done"
+	on offer
+		conversation
+			`Upon landing you receive a ping on your communicator. It’s Captain Milgrew’s staff; they must have gotten some early notification that you landed. All it says is to meet up at a location near the baggage claim. Heading over there, you see over a dozen Navy personnel, in civilian clothes but distinctive all the same. They have the same green duffle bags militaries seem to have issued for millennia.
+			`	A tall, thin man with close-cropped hair sees you approach and extends a hand. "Commander Kayhatu. How are ya? Are you our ride? There’s 16 - no - 17 of us. Almost forgot the contractor. And the big deal is we got about 20 tons of junk. Construction materials. Oh, uh, is <payment> good?"`
+			choice
+				`	"Sorry to tell you now, but I don’t think I’ve got space for you right now."`
+					goto defer
+				`	"Yeah, I’ve got room. I’m parked in terminal 3, with the <ship>."`
+			label defer
+			`	"Ah, shame, but no worries - I think our frigate will finally be up and running in a couple days." He turns around "Alright folks, back to the hotel." "Oh no," one cries, sarcastically. "Sweet, more pool time," says another.`
+				decline
+			label accept
+			`	"Nice, thank you! Okay folks, make for terminal 3." He turns around. A young crew member speaks to you as you pass. "You don’t gotta make it too fast. I sleep so much better in hyperspace. Stars know we won’t be sleeping much when we get there..." they trail off.`
+			`	You finish your other business and when you return, you find them sweeping your cabin hallway.`
+				accept
+	on complete
+		conversation
+			`They ask you to land away from the main port, at a dilapidated section with vast, open landing pads. What remaining buildings there are look condemned, cracked, perhaps shaken by Maelstrom’s earthquakes. Commander Kayhatu sees the look you give it as he steps off. "Yeah, that. That’s what the construction materials are for. Fix up the water proofing, redo the walls, the windows. It’s gonna be a real mess for a good while though." Milgrew is standing at the edge of the runway to greet her staff.`
+			`	"You made it! Took you long enough!" She jokes with Commander Kayhatu for a few seconds before turning to you. "Well, Captain <last>, good to see you again. It may not look like much right now, but this old place is expected to be my new command location. What once was an old Navy outpost against the wild north will live again, as the headquarters of First Fleet, First Volunteer Command! I have a little leftover logistics money set aside in the budget, if you want to do another job for us. Meet us here again, if you have time!"`
+
+
+mission "Humanitarian Corps 1"
+	name "Construction materials from the Humanitarian Corps"
+	source Maelstrom
+	stopover Featherweight
+	cargo "construction supplies" 63
+	to offer
+		not "chosen sides"
+		"reputation: Republic" > 0
+		has "event: war begins"
+	has "Milgrew 2: done"
+	payment 80000
+	on offer
+		conversation
+			`When you were landing, you were reminded of Milgrew's initiative to build a new headquarters on <source> for the Volunteer Corps, and how she mentioned that you could assist her efforts by doing another job for her, if you were so inclined.`
+			choice
+				`	(Visit Captain Milgrew.)`
+					goto continue
+				`	(Some other time.)`
+					defer
+			label continue
+			`	As you walk up in the piercing sun of the late morning, you see Captain Milgrew herself talking with some contractor in blue coveralls, while teams of blue-suited crews move back and forth in the background like busy ants. When she sees you, she smiles warmly and waves you over.`
+			`	"What brings you to our little ol’ rundown side of town?" she asks.`
+			choice
+				`	"Looked from the air like you might need another supply run."`
+				`	"Thought I'd stop by and see if you needed any help."`
+			`	"No, I’m not... actually - as a matter of fact I think I do have a job for you. Would help me bypass some red tape. Same old story, damned bureaucrats allot their money in vertical columns." She moves her arms up and down as if to explain.`
+			choice
+				`	"You’re not about to ask me to ‘bend’ the rules, are you?"
+					goto bend
+				`	"Here here! Damned bureaucrats, indeed."`
+					goto bureaucrats
+				`	(Say nothing.)`
+					goto next
+			label bend
+			`	"No, no. Nothing like that. They just don’t seem to understand people at the end of the line need a little flexibility from time to time. I need supplies, but I’m only allowed to buy them from certain people. But I want to do what’s best for everybody in the long run, you see?"`
+			label bureaucrats
+			`	"Haha! That’s the spirit. I knew I liked you."`
+			label next
+			`	"I have this friend of mine who runs a Humanitarian Corps project, a few systems way out west. Commander Aaron Nguyen. Helps rehabilitate people who used to live on pirate planets or, well, participate. Involuntarily, usually. Most of them are little more than kids, learning trades. Anyway, I want to buy construction supplies from one of his mills, but ‘Big Navy’ won’t let me." Her mood seems to darken, "if Parliament had half the restrictions on ‘conflicts of interest’ that we do, we wouldn’t be up to our eyeballs in... Anyway. Point is I can buy them off you if you buy them off him." She shows you her tablet.`
+			choice
+				`	"Why wouldn’t you just buy something closer? This list looks easy to get anywhere."`
+					goto closer
+				`	"Featherweight? Dangerous side of the galaxy to do some shopping."`
+					goto dangerous
+			label closer
+			`	"Well, truth is his project is under-funded and close to shutting down. But between his half-funding and my logistics budget, we can keep the lights on. It’s done some real good work for those folks. I’ve had to choose the practical option most of my career, but this is my command and dang it, I want to help a friend. However, that does bring me to a difficulty you should know about."`
+				goto heat
+			label dangerous
+			`	"You got that right, I must admit, but that’s why it is where it is. You think the Paradise Worlds would take in a bunch of paroles? The ones that survive their suicidal charge past Far Point Naval Base, or God-willing see the light and surrender, wind up there looking for a new life. That said - you bring up a good point."`
+			label heat
+			`	She looks you up and down. "You ever been in a scrape? Because these people have another uphill battle. No one wants to buy from them because pirates have marked their little jobsite. These refugees are traitors in their eyes. They wouldn’t dare get close enough to whacking it - nothing quite unleashes a naval barrage like hitting our little sister - but they do tend to target any ship that does business with them. Retaliation."`
+			choice
+				`	"Actually that made the job a lot more appealing. Count me in."
+					label appealing
+				`	"That’s a lot heat for a little concrete. Sorry Captain, I don’t think I can handle this one."`
+			`	"Can’t say I blame you. Don’t pull a job you aren’t equipped for. And I mean that! I do hope to see you again."`
+					decline
+			label appealing
+			`	"There’s some fire in you! I’ll get the money handled from my end. Just meet Commander Nguyen and bring the materials back here. I think we can swing <payment> for the whole deal."`
+	on landing
+		conversation
+			`	‘Commander’ Nguyen turns out to be the sort of guy that prefers to go by "Aaron." The young rehabilitation workers here seem to look up to him like a camp counselor, and it only takes a few minutes watching them interact while you wait to notice.`
+			`	"Sorry to keep you!" he says. "Got two barely-twenty-somethings with more hormones than sense, and I’m trying to teach them communication skills on top of how to work with their hands instead of fight with them. Anyway, got the message from Jane. Good woman. Your gear is palletized and ready to load off to the spaceport."`
+			choice
+				`	"Thanks, Aaron. I guess I’ll be on my way."`
+					decline
+				`	"Actually, if you got a moment, I’d like to ask you a couple questions."`
+					goto questions
+			`	"I can spare a few for a new friend."`
+			choice
+				`	"Why did you set up your project out here? I’d think further from the north the better."`
+					goto why
+				`	"What can you tell me about the Humanitarian Corps?"
+					goto hc
+				`	"If you’re a commander, why are you running a woodshop for juvenile delinquents?"
+					goto woodshop
+			label why
+			`	"I actually didn’t want to, here. I knew it was a bad idea. Locals are already suspicious of outsiders and I would prefer somewhere more protected. But this was a logistics decision. Skillet and Prime wouldn’t take them. Farpoint is, well, too far for what it’s supposed to be. Paradise Worlds didn’t want the program anywhere near them. But it ended up being here or nowhere. And I had to give it a try."`
+				goto continue
+			label hc
+			`	"Politically, the goal is what you call ‘soft power.’ Projecting a certain amount of compassion can go a long way to giving a faceless government a friendlier reputation. It’s the grease you need to get leverage in other political matters. That’s just what it is to fat cats in Parliament, I guess. To me, it’s a way to serve those in need. Oh - I guess I should explain a bit more technically." He laughs a little to himself. "It’s a sort of sibling branch of the Navy. Charity and service, no violence required. Funding gets allotted directly from Parliament, though, so as you might guess we have to beg for our budget every year."`
+				goto continue
+			label woodship
+			`	"Well, truth is, this project was my idea. I’m actually sort of an expert on reforming pirates, in a way. If there is such a thing to be an expert on without being a licensed psychologist. Anyway, I have other teams doing other things all over, but this one’s my brainchild, and I stick pretty close as much as I can. These kids - I mean, our mentees - need someone to connect with."`
+			label continue
+			`	The two of you talk for a bit longer. He talks about his roots and the core moral tenants of Buddhism, which guide him. Eventually he turns the conversation back to you. "What would you say drives you?"`
+			choice
+				`	"Maybe it’s a little selfish, but I just want to be a starship captain. I can’t stay still."`
+				`	"I’m tired of seeing injustice and pain in the galaxy. I have to do something."`
+				`	"I think I need to explore and learn. Go where no human has gone before, and all."`
+				`	"Destiny."`
+			`	"Right on." He says, and gives you a fist bump. "Be safe out there."`
+			`	As you’re leaving, you notice someone follow you a short ways, then take a good look at your tail number before leaving.`
+				accept
+	npc evade
+		personality heroic nemesis waiting staying target
+		government "Pirate"
+		ship "Fury" "Fury (Gatling)"
+	npc evade
+		personality heroic nemesis waiting staying target
+		government "Pirate"
+		ship "Fury"
+	npc evade
+		personality heroic nemesis waiting staying target
+		government "Pirate"
+		ship "Fury"
+
+	on complete
+		conversation
+			`You make it to Maelstrom and land safely, but it’s clear you made someone mad. Milgrew runs all the way out to meet you on the pad, still wearing her dress uniform.`
+			`	"Make it okay? Leave ‘em in the dust?"`
+			choice
+				`	"Something like that."`
+				`	"Not a problem that the <ship>'s guns couldn't handle."`
+				`	"Are you kidding? I'm lucky to have gotten out of there with my life!"`
+			`	"Thank you so much for doing this for us. I know it was a hassle but it’s for a good cause. I won’t have any more logistics types jobs for the foreseeable future. Once my command is up and running we’ll be able to take care of ourselves. I’d bet you anything Aaron will have jobs for you from the Humanitarian Corps. I doubt he can pay much, unfortunately."`
+			choice
+				`"Yes, seems that way."`
+				`"Not a problem if it's for a good cause."
+			`	"Still. You handled yourself pretty well. Maybe stop by again if you enjoyed some work with a little more excitement." She shakes your hand and leaves to see to the equipment being unloaded. It’s late local time and she waited up to be here for the shipment - or perhaps just see if you were okay.`
+
+
+mission "Recruiter at Republic Spaceport"
+	minor
+	source
+		government "Republic"
+		not attributes "station"
+	destination Luna
+	to offer
+		not "chosen sides"
+		"reputation: Republic" > 0
+		has "event: war begins"
+		"assisted republic" >= 4
+	on offer
+		conversation
+			`	As you walk along a terminal corridor, with its many vendors, a Republic Navy recruiter snags a look at you before you can avoid eye contact.`
+			`	"Howdy space cowboy, how about you saddle up for a real ride and go on the adventure of a lifetime?" He doesn't appear ready to stop talking.`
+		choice
+		`	(Listen to him.)`
+			goto listen
+		`	(Cut him off.)`
+			goto cut
+		`	(Ignore him and walk away.)`
+			decline
+		label cut
+			`	"I'm sorry, I'm gonna have to cut you off," you say. "I spent years getting my pilot's license and I'm not starting all over from the bottom by enlisting in the Navy."`
+			`	"Okay, okay, I get it. But you know, they restarted the old Volunteer Corps reserves! You can keep your ship, keep your command, and still take jobs on the side!"`
+				goto end
+		label listen
+			`	"Look, I can tell you're not green. You heard of the Volunteer Corps? Through them, you can join the Navy while keeping your ship and your command. You're even still able to take jobs on the side!"`
+		label end
+			`	You start to say something, but he interrupts before you can say anything. He stuffs a pamphlet in your hand and says "Think about it," before heading off to his next target. "Apply on Luna," it says, with a grinning pilot in Navy fatigues on the cover.`
+				accept
+
 
 mission "Complete Navy training"
 	name "Complete Navy training"
@@ -137,7 +373,7 @@ mission "Complete Navy training"
 	destination Alphard
 	to offer
 		not "chosen sides"
-    on offer
+	on offer
 		conversation
 			`The Luna spaceport, despite being one of the oldest in human space, is still large by most standards, and merchant pilots only ever see half of it. The other half belonging to the Navy is noticeably different.`
 			` The recruiter's office is in the main entrance retunda, flanked on each side by two large columns of iron as old as any here. On left are engraved the Navy's "core values", with Integrity in the middle at eye level - somehow slightly more emphasized than the others. On the right is a phoenix carved into the column with a welder, and the names of several dozen people. A plaque below lists them as "The brave defenders of Earth's Naval Auxiliary, who gaves their lives defending the Lunar defense post from incursion by the Alphas. March 2452."`
@@ -245,3 +481,5 @@ mission "Complete Navy training"
 				`	"Decisive. Then it's done." He stands up and gives you a casual, but meaningful salute. You shake his hand as you leave. You're barely out the door when your personal device gets a message with the headline:
 				`"ATTN; //CONFIDENTIAL//  PERSONNEL ORDERS TO FOLLOWER SYSTEM FOR <first> <last>"`
 					accept
+	on complete
+		event "joined the republic"

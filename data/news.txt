@@ -1,0 +1,111 @@
+news "navy boarder"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Navy veteran"
+			"Marine"
+			"Republic Army veteran"
+			"Veteran"
+	message
+		word
+			`"`
+		word
+			"Boarding ships is nasty business, especially pirates. Marines already have the best gear and they still won’t go in without 2 to 1 numbers."
+		word
+			`"`
+
+news "republic army officer"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Republic Army Officer"
+	message
+		word
+			`"`
+		word
+			"I had the test scores to go Navy, but damnit, I can’t keep my lunch down when down is up and up is imaginary."
+		word
+			`"`
+
+news "flirting"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Marine from across the bar"
+			"Private from across the bar"
+	message
+		word
+			`"`
+		word
+			"Apparently it doesn’t count as fraternization if you’re a different branch. What are you doin’ later?"
+		word
+			`"`
+
+news "navy mp"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Navy MP"
+	message
+		word
+			`"`
+		word
+			"I’m looking for two sailors that have been reported shoplifting booze. Have you seen them?"
+		word
+			`"`
+
+news "navy officer"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Navy officer"
+	message
+		word
+			`"`
+		word
+			"I can’t believe you Volunteer Corps assholes get paid to put on a navy uniform and do absolutely nothing. You have no idea what it’s like to be an Ensign."
+		word
+			`"`
+
+news "peace protestor"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Peace protestor"
+	message
+		word
+			`"`
+		word
+			"Even if you aren’t a part of it directly, you’re complicit in war crimes perpetrated by the Navy and the Republic. How many babies have you bombed from orbit?"
+		word
+			`"`
+
+news "drunk"
+	location
+		government "Republic"
+		has "event: joined the republic"
+	name
+		word
+			"Slack-jawed bar patron"
+			"Intoxicated Republic patron"
+	message
+		word
+			`"`
+		word
+			"Are you a cop?"
+			"Those rotten Free Worlds mules bomb us ‘n then go ‘n have the nerve to call us the warmonger-ers? I say you Navy boys should bomb’em to itsy bits. That’ll show ‘em whos-s-s-s right."
+		word
+			`"`
+ 
