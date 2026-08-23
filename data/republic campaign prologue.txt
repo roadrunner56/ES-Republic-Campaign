@@ -380,7 +380,7 @@ mission "Complete Navy training"
 	on offer
 		conversation
 			`The Luna spaceport, despite being one of the oldest in human space, is still large by most standards, and merchant pilots only ever see half of it. The other half belonging to the Navy is noticeably different.`
-			` The recruiter's office is in the main entrance retonda, flanked on each side by two large columns of iron as old as any here. On left are engraved the Navy's "core values", with Integrity in the middle at eye level - somehow slightly more emphasized than the others. On the right is a phoenix carved into the column with a welder, and the names of several dozen people. A plaque below lists them as "The brave defenders of Earth's Naval Auxiliary, who gaves their lives defending the Lunar defense post from incursion by the Alphas. March 2452."`
+			` The recruiter's office is in the main entrance rotunda, flanked on each side by two large columns of iron as old as any here. On left are engraved the Navy's "core values", with Integrity in the middle at eye level - somehow slightly more emphasized than the others. On the right is a phoenix carved into the column with a welder, and the names of several dozen people. A plaque below lists them as "The brave defenders of Earth's Naval Auxiliary, who gaves their lives defending the Lunar defense post from incursion by the Alphas. March 2452."`
             ` Above the door to the office is the Navy's crest, beside a flag of the Republic. Through the glass door, you make eye contact with someone who looks like they were waiting for you.`
 			choice
 				`	(Go through the doors.)`
