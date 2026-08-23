@@ -111,7 +111,7 @@ mission "Milgrew 1"
 	on offer
 		conversation
 			`Entering the spaceport, you see a few Navy officers conversing with each other. Or - more accurately - their leader sees you. A broad-smiling, dark-skinned, and impeccably groomed Navy Captain parts from her group to speak to you directly.`
-			`	"Pardon me, young captain," she sings, stretching out the word ‘captain' and bowing slightly, letting you see the phoenix and globe that signifies her rank. Her dress uniform is well decorated. "My associates and I are in a bit of a bind. Our scheduled transport has been delayed rather significantly. I don't suppose you'd have spare room for, oh, say, 5 passengers and 5 tons of equipment to <destination>? We'll pay double the normal rate."`
+			`	"Pardon me, captain," she sings, stretching out the word ‘captain' and bowing slightly, letting you see the phoenix and globe that signifies her rank. Her dress uniform is well decorated. "My associates and I are in a bit of a bind. Our scheduled transport has been delayed rather significantly. I don't suppose you'd have spare room for, oh, say, 5 passengers and 5 tons of equipment to <destination>? We'll pay double the normal rate."`
 		choice
 			`	"Yes, actually, I might have some spare room. Are you in any rush?"`
 				goto yes
@@ -192,7 +192,7 @@ mission "Milgrew 2"
 		has "Milgrew 1: done"
 	on offer
 		conversation
-			`Upon landing you receive a ping on your communicator. It’s Captain Milgrew’s staff; they must have gotten some early notification that you landed. All it says is to meet up at a location near the baggage claim. Heading over there, you see over a dozen Navy personnel, in civilian clothes but distinctive all the same. They have the same green duffle bags militaries seem to have issued for millennia.
+			`Upon landing you receive a ping on your communicator. It’s Captain Milgrew’s staff; they must have gotten some early notification that you landed. All it says is to meet up at a location near the baggage claim. Heading over there, you see over a dozen Navy personnel, in civilian clothes but distinctive all the same. They have the same green duffle bags militaries seem to have issued for centuries.
 			`	A tall, thin man with close-cropped hair sees you approach and extends a hand. "Commander Kayhatu. How are ya? Are you our ride? There’s 16 - no - 17 of us. Almost forgot the contractor. And the big deal is we got about 20 tons of junk. Construction materials. Oh, uh, is <payment> good?"`
 			choice
 				`	"Sorry to tell you now, but I don’t think I’ve got space for you right now."`
@@ -246,6 +246,7 @@ mission "Humanitarian Corps 1"
 					goto next
 			label bend
 			`	"No, no. Nothing like that. They just don’t seem to understand people at the end of the line need a little flexibility from time to time. I need supplies, but I’m only allowed to buy them from certain people. But I want to do what’s best for everybody in the long run, you see?"`
+				goto next
 			label bureaucrats
 			`	"Haha! That’s the spirit. I knew I liked you."`
 			label next
@@ -293,7 +294,7 @@ mission "Humanitarian Corps 1"
 			label hc
 			`	"Politically, the goal is what you call ‘soft power.’ Projecting a certain amount of compassion can go a long way to giving a faceless government a friendlier reputation. It’s the grease you need to get leverage in other political matters. That’s just what it is to fat cats in Parliament, I guess. To me, it’s a way to serve those in need. Oh - I guess I should explain a bit more technically." He laughs a little to himself. "It’s a sort of sibling branch of the Navy. Charity and service, no violence required. Funding gets allotted directly from Parliament, though, so as you might guess we have to beg for our budget every year."`
 				goto continue
-			label woodship
+			label woodshop
 			`	"Well, truth is, this project was my idea. I’m actually sort of an expert on reforming pirates, in a way. If there is such a thing to be an expert on without being a licensed psychologist. Anyway, I have other teams doing other things all over, but this one’s my brainchild, and I stick pretty close as much as I can. These kids - I mean, our mentees - need someone to connect with."`
 			label continue
 			`	The two of you talk for a bit longer. He talks about his roots and the core moral tenants of Buddhism, which guide him. Eventually he turns the conversation back to you. "What would you say drives you?"`
@@ -325,7 +326,10 @@ mission "Humanitarian Corps 1"
 			choice
 				`	"Something like that."`
 				`	"Not a problem that the <ship>'s guns couldn't handle."`
+					goto chill
 				`	"Are you kidding? I'm lucky to have gotten out of there with my life!"`
+			`	Milgrew drops her smile and winces. "I apologize, <first>. I didn't mean to send you out on a job like that."
+			label chill
 			`	"Thank you so much for doing this for us. I know it was a hassle but it’s for a good cause. I won’t have any more logistics types jobs for the foreseeable future. Once my command is up and running we’ll be able to take care of ourselves. I’d bet you anything Aaron will have jobs for you from the Humanitarian Corps. I doubt he can pay much, unfortunately."`
 			choice
 				`"Yes, seems that way."`
@@ -376,7 +380,7 @@ mission "Complete Navy training"
 	on offer
 		conversation
 			`The Luna spaceport, despite being one of the oldest in human space, is still large by most standards, and merchant pilots only ever see half of it. The other half belonging to the Navy is noticeably different.`
-			` The recruiter's office is in the main entrance retunda, flanked on each side by two large columns of iron as old as any here. On left are engraved the Navy's "core values", with Integrity in the middle at eye level - somehow slightly more emphasized than the others. On the right is a phoenix carved into the column with a welder, and the names of several dozen people. A plaque below lists them as "The brave defenders of Earth's Naval Auxiliary, who gaves their lives defending the Lunar defense post from incursion by the Alphas. March 2452."`
+			` The recruiter's office is in the main entrance retonda, flanked on each side by two large columns of iron as old as any here. On left are engraved the Navy's "core values", with Integrity in the middle at eye level - somehow slightly more emphasized than the others. On the right is a phoenix carved into the column with a welder, and the names of several dozen people. A plaque below lists them as "The brave defenders of Earth's Naval Auxiliary, who gaves their lives defending the Lunar defense post from incursion by the Alphas. March 2452."`
             ` Above the door to the office is the Navy's crest, beside a flag of the Republic. Through the glass door, you make eye contact with someone who looks like they were waiting for you.`
 			choice
 				`	(Go through the doors.)`
